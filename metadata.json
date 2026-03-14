@@ -1,0 +1,5 @@
+{
+  "name": "Spotify Clone",
+  "description": "A high-fidelity Spotify-inspired music streaming interface with playback controls, library management, and a dark aesthetic.",
+  "requestFramePermissions": []
+}

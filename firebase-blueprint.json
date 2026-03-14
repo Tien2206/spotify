@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Track": {
+      "title": "Track",
+      "description": "A music track uploaded by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "duration": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "lyrics": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artist", "userId", "audioUrl"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "A collection of tracks created by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "userId": { "type": "string" },
+        "trackIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "userId"]
+    }
+  },
+  "firestore": {
+    "/tracks/{trackId}": {
+      "schema": "Track",
+      "description": "Collection of music tracks"
+    },
+    "/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "Collection of user playlists"
+    }
+  }
+}
